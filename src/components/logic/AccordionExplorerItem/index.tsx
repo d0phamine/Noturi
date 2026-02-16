@@ -14,19 +14,12 @@ interface AccordionCustomItemProps {
 	item: AccordionExplorerItemType
 }
 
-export const AccordionExplorerItem: FC<AccordionCustomItemProps> = ({
-	children,
-	item
-}) => {
+export const AccordionExplorerItem: FC<AccordionCustomItemProps> = ({ children, item }) => {
 	const accordionRecipe = useSlotRecipe({ recipe: accordionCustomItemRecipe })
 	const accordionStyles = accordionRecipe()
 
 	return (
-		<Accordion.Item
-			key={item.value + item.title}
-			value={item.value}
-			css={accordionStyles.item}
-		>
+		<Accordion.Item key={item.value + item.title} value={item.value} css={accordionStyles.item}>
 			<Accordion.ItemTrigger css={accordionStyles.itemTrigger}>
 				<Accordion.ItemIndicator css={accordionStyles.itemIndicator} />
 				{item.title}
@@ -39,4 +32,3 @@ export const AccordionExplorerItem: FC<AccordionCustomItemProps> = ({
 		</Accordion.Item>
 	)
 }
-

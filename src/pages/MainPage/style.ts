@@ -55,4 +55,3 @@ export const mainPageFooterRecipe = cva({
 		borderTopStyle: "solid"
 	}
 })
-

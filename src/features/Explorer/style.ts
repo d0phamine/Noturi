@@ -8,7 +8,7 @@ export const explorerRecipe = cva({
 		overflow: "hidden",
 		display: "grid",
 		gridTemplateRows: "{spacing.9} 1fr",
-		bg: "bg.accent",
+		bg: "bg.accent"
 	}
 })
 
@@ -27,7 +27,7 @@ export const explorerHeaderRecipe = cva({
 export const explorerContentRecipe = cva({
 	base: {
 		overflow: "hidden",
-		height: "100%",
+		height: "100%"
 	}
 })
 
@@ -38,15 +38,14 @@ export const explorerAccordionRootRecipe = defineSlotRecipe({
 			height: "100%",
 			overflow: "hidden",
 			display: "flex",
-			flexDirection:"column"
+			flexDirection: "column"
 		}
 	}
 })
 
 export const explorerAccordionWorkspaceButtonBlockRecipe = cva({
-	base:{
-		padding:"{spacing.4} {spacing.4}",
+	base: {
+		padding: "{spacing.4} {spacing.4}",
 		w: "100%"
 	}
 })
-

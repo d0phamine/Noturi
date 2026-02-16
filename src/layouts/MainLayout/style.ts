@@ -4,7 +4,7 @@ export const layoutWrapperRecipe = cva({
 	base: {
 		height: "100%",
 		overflow: "hidden",
-		borderBottomRadius: "lg",
+		borderBottomRadius: "lg"
 	}
 })
 
@@ -16,4 +16,3 @@ export const mainLayoutRecipe = cva({
 		gridTemplateRows: "1fr {spacing.5}"
 	}
 })
-

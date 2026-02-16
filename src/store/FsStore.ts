@@ -37,9 +37,7 @@ export class FsStore {
 	 * @private
 	 */
 
-	private setSelectedFolderTree = async (
-		path: string
-	): Promise<FileTree[]> => {
+	private setSelectedFolderTree = async (path: string): Promise<FileTree[]> => {
 		const entries = await readDir(path)
 
 		const sortedDirs = entries
@@ -130,4 +128,3 @@ export class FsStore {
 		await writeTextFile(filePath, content)
 	}
 }
-

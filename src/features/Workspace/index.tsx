@@ -24,8 +24,7 @@ export const WorkSpace: FC = observer(() => {
 	const splitterStyle = splitterRecipe()
 
 	const prevWorkspacesCountRef = useRef<number>(0)
-	const distributeSizes = (count: number): number[] =>
-		Array(count).fill(100 / count)
+	const distributeSizes = (count: number): number[] => Array(count).fill(100 / count)
 
 	const redistributeSizesForNewPanel = (
 		currentSizes: number[],
@@ -49,15 +48,11 @@ export const WorkSpace: FC = observer(() => {
 		indexToRemove: number
 	): number[] => {
 		const removedSize = currentSizes[indexToRemove] || 0
-		const remainingSizes = currentSizes.filter(
-			(_, i) => i !== indexToRemove
-		)
+		const remainingSizes = currentSizes.filter((_, i) => i !== indexToRemove)
 		const totalRemainingSize = calculateTotalSize(remainingSizes)
 
 		// Distribute removed panel's size proportionally to remaining panels
-		return remainingSizes.map(
-			(size) => size + (removedSize * size) / totalRemainingSize
-		)
+		return remainingSizes.map((size) => size + (removedSize * size) / totalRemainingSize)
 	}
 
 	const calculateTotalSize = (sizes: number[]): number =>
@@ -82,10 +77,7 @@ export const WorkSpace: FC = observer(() => {
 		const currentWorkspacesCount = workspaces.length
 		console.log(workspaces.length)
 
-		if (
-			prevWorkspacesCountRef.current === 0 &&
-			currentWorkspacesCount > 0
-		) {
+		if (prevWorkspacesCountRef.current === 0 && currentWorkspacesCount > 0) {
 			setPanelIds(workspaces.map((ws) => ws.id))
 			console.log(workspaces)
 			console.log(panelIds)
@@ -94,59 +86,35 @@ export const WorkSpace: FC = observer(() => {
 
 		if (prevWorkspacesCountRef.current !== currentWorkspacesCount) {
 			if (currentWorkspacesCount > prevWorkspacesCountRef.current) {
-				const newSizes = redistributeSizesForNewPanel(
-					splitterSizes,
-					panelIds.length + 1
-				)
+				const newSizes = redistributeSizesForNewPanel(splitterSizes, panelIds.length + 1)
 				setSplitterSizes(newSizes)
 				setPanelIds([...panelIds, activeWorkspace?.id || ""])
 			}
 
 			if (currentWorkspacesCount < prevWorkspacesCountRef.current) {
 				const indexToRemove = panelIds.indexOf(lastDeletedWsId)
-				const newSizes = redistributeSizesAfterRemoval(
-					splitterSizes,
-					indexToRemove
-				)
+				const newSizes = redistributeSizesAfterRemoval(splitterSizes, indexToRemove)
 				setSplitterSizes(newSizes)
-				setPanelIds(
-					panelIds.filter(
-						(panelId: string) => panelId !== lastDeletedWsId
-					)
-				)
+				setPanelIds(panelIds.filter((panelId: string) => panelId !== lastDeletedWsId))
 			}
 		}
 		prevWorkspacesCountRef.current = currentWorkspacesCount
 	}, [workspaces, lastDeletedWsId, activeWorkspace])
 
 	return (
-		<div
-			data-component="workspace-split-container"
-			className={workspaceSplitContainerRecipe()}
-		>
-			<Splitter.RootProvider
-				value={splitterConfig}
-				css={splitterStyle.root}
-			>
+		<div data-component="workspace-split-container" className={workspaceSplitContainerRecipe()}>
+			<Splitter.RootProvider value={splitterConfig} css={splitterStyle.root}>
 				{panels.map((panel) => (
 					<Fragment key={panel.id}>
 						{panel.type === "panel" && (
-							<Splitter.Panel
-								id={panel.id}
-								css={splitterStyle.panel}
-							>
-								{workspaces.some(
-									(ws) => ws.id === panel.id
-								) && (
+							<Splitter.Panel id={panel.id} css={splitterStyle.panel}>
+								{workspaces.some((ws) => ws.id === panel.id) && (
 									<WorkspaceContent workspaceId={panel.id} />
 								)}
 							</Splitter.Panel>
 						)}
 						{panel.type === "handle" && (
-							<Splitter.ResizeTrigger
-								id={panel.id}
-								css={splitterStyle.resizeTrigger}
-							>
+							<Splitter.ResizeTrigger id={panel.id} css={splitterStyle.resizeTrigger}>
 								<Splitter.ResizeTriggerSeparator
 									css={splitterStyle.resizeTriggerSeparator}
 								/>
@@ -158,4 +126,3 @@ export const WorkSpace: FC = observer(() => {
 		</div>
 	)
 })
-

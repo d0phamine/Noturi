@@ -62,45 +62,31 @@ export class WorkspaceStore {
 	}
 
 	public deleteEmptyWorkspace = () => {
-		const wasActiveWorkspaceDeleted =
-			!this.WorkspaceStoreData.workspaces.some(
-				(ws) =>
-					ws.id === this.WorkspaceStoreData.activeWorkspaceId &&
-					ws.tabs.length > 0
-			)
+		const wasActiveWorkspaceDeleted = !this.WorkspaceStoreData.workspaces.some(
+			(ws) => ws.id === this.WorkspaceStoreData.activeWorkspaceId && ws.tabs.length > 0
+		)
 
 		const emptyWorkspaces = this.WorkspaceStoreData.workspaces.filter(
 			(ws) => ws.tabs.length === 0
 		)
 		if (emptyWorkspaces.length > 0) {
 			// Сохраняем ID последнего пустого воркспейса
-			this.WorkspaceStoreData.lastDeletedWsId =
-				emptyWorkspaces[emptyWorkspaces.length - 1].id
+			this.WorkspaceStoreData.lastDeletedWsId = emptyWorkspaces[emptyWorkspaces.length - 1].id
 		}
 
-		this.WorkspaceStoreData.workspaces =
-			this.WorkspaceStoreData.workspaces.filter(
-				(ws) => ws.tabs.length > 0
-			)
+		this.WorkspaceStoreData.workspaces = this.WorkspaceStoreData.workspaces.filter(
+			(ws) => ws.tabs.length > 0
+		)
 
 		// Если активный workspace был удален, выбираем первый оставшийся
-		if (
-			wasActiveWorkspaceDeleted &&
-			this.WorkspaceStoreData.workspaces.length > 0
-		) {
-			this.WorkspaceStoreData.activeWorkspaceId =
-				this.WorkspaceStoreData.workspaces[0].id
+		if (wasActiveWorkspaceDeleted && this.WorkspaceStoreData.workspaces.length > 0) {
+			this.WorkspaceStoreData.activeWorkspaceId = this.WorkspaceStoreData.workspaces[0].id
 		}
 	}
 
-	public setActiveFileTabIdInWorkspace = (
-		workspaceId: string,
-		tabId: string
-	) => {
+	public setActiveFileTabIdInWorkspace = (workspaceId: string, tabId: string) => {
 		// Находим workspace по ID
-		const workspace = this.WorkspaceStoreData.workspaces.find(
-			(ws) => ws.id === workspaceId
-		)
+		const workspace = this.WorkspaceStoreData.workspaces.find((ws) => ws.id === workspaceId)
 
 		// Убеждаемся, что таб действительно существует в этом workspace'е
 		const tabExists = workspace?.tabs.some((tab) => tab.id === tabId)
@@ -113,31 +99,28 @@ export class WorkspaceStore {
 		}
 
 		// Обновляем ТОЛЬКО этот workspace, не трогая другие
-		this.WorkspaceStoreData.workspaces =
-			this.WorkspaceStoreData.workspaces.map((ws) => {
-				if (ws.id === workspaceId) {
-					// Сохраняем предыдущий активный таб
-					const previousTabId = ws.activeWsTabId
+		this.WorkspaceStoreData.workspaces = this.WorkspaceStoreData.workspaces.map((ws) => {
+			if (ws.id === workspaceId) {
+				// Сохраняем предыдущий активный таб
+				const previousTabId = ws.activeWsTabId
 
-					// Добавляем новый таб в историю (удаляем если уже был, потом добавляем в конец)
-					const newHistory = ws.tabHistory.filter(
-						(id) => id !== tabId
-					)
-					newHistory.push(tabId)
-					// Ограничиваем историю 50 табами
-					if (newHistory.length > 10) {
-						newHistory.shift()
-					}
-
-					return {
-						...ws,
-						activeWsTabId: tabId,
-						previousActiveTabId: previousTabId,
-						tabHistory: newHistory
-					}
+				// Добавляем новый таб в историю (удаляем если уже был, потом добавляем в конец)
+				const newHistory = ws.tabHistory.filter((id) => id !== tabId)
+				newHistory.push(tabId)
+				// Ограничиваем историю 50 табами
+				if (newHistory.length > 10) {
+					newHistory.shift()
 				}
-				return ws
-			})
+
+				return {
+					...ws,
+					activeWsTabId: tabId,
+					previousActiveTabId: previousTabId,
+					tabHistory: newHistory
+				}
+			}
+			return ws
+		})
 	}
 
 	public setActiveWorkspace = (workspaceId: string) => {
@@ -145,29 +128,25 @@ export class WorkspaceStore {
 	}
 
 	public addTabToWorkspace = (tab: FileTabDataType, workspaceId: string) => {
-		this.WorkspaceStoreData.workspaces =
-			this.WorkspaceStoreData.workspaces.map((ws) => {
-				if (ws.id === workspaceId) {
-					return {
-						...ws,
-						tabs: [...ws.tabs, tab],
+		this.WorkspaceStoreData.workspaces = this.WorkspaceStoreData.workspaces.map((ws) => {
+			if (ws.id === workspaceId) {
+				return {
+					...ws,
+					tabs: [...ws.tabs, tab],
 
-						activeWsTabId:
-							ws.tabs.length === 0 ? tab.id : ws.activeWsTabId
-					}
+					activeWsTabId: ws.tabs.length === 0 ? tab.id : ws.activeWsTabId
 				}
-				return ws
-			})
+			}
+			return ws
+		})
 	}
 
 	public deleteFileTab = (tabId: string, workspaceId?: string) => {
 		// Находим workspace где находится таб
-		const workspaceWithTab = this.WorkspaceStoreData.workspaces.find(
-			(ws) => {
-				if (workspaceId && ws.id !== workspaceId) return false
-				return ws.tabs.some((tab) => tab.id === tabId)
-			}
-		)
+		const workspaceWithTab = this.WorkspaceStoreData.workspaces.find((ws) => {
+			if (workspaceId && ws.id !== workspaceId) return false
+			return ws.tabs.some((tab) => tab.id === tabId)
+		})
 
 		if (!workspaceWithTab) return
 
@@ -186,55 +165,43 @@ export class WorkspaceStore {
 
 		if (wasActiveTab && workspaceWithTab.tabs.length > 1) {
 			// Пытаемся перейти на предыдущий открытый таб из истории
-			const historyWithoutDeleted = workspaceWithTab.tabHistory.filter(
-				(id) => id !== tabId
-			)
+			const historyWithoutDeleted = workspaceWithTab.tabHistory.filter((id) => id !== tabId)
 			if (historyWithoutDeleted.length > 0) {
 				// Берем последний (самый свежий) таб из истории, кроме удаляемого
-				newActiveTabId =
-					historyWithoutDeleted[historyWithoutDeleted.length - 1]
+				newActiveTabId = historyWithoutDeleted[historyWithoutDeleted.length - 1]
 			} else {
 				// Если истории нет, выбираем первый таб в текущем workspace
-				newActiveTabId =
-					workspaceWithTab.tabs.find((tab) => tab.id !== tabId)?.id ||
-					""
+				newActiveTabId = workspaceWithTab.tabs.find((tab) => tab.id !== tabId)?.id || ""
 			}
 		}
 
 		// Удаляем таб и обновляем активный
-		this.WorkspaceStoreData.workspaces =
-			this.WorkspaceStoreData.workspaces.map((ws) => {
-				if (ws.id === workspaceWithTab!.id) {
-					const newTabHistory = ws.tabHistory.filter(
-						(id) => id !== tabId
-					)
-					// Если это был активный таб, меняем на newActiveTabId, иначе оставляем прежний
-					const updatedActiveTabId = wasActiveTab
-						? newActiveTabId
-						: ws.activeWsTabId
-					return {
-						...ws,
-						tabs: ws.tabs.filter((tab) => tab.id !== tabId),
-						activeWsTabId: updatedActiveTabId,
-						tabHistory: newTabHistory,
-						previousActiveTabId: ""
-					}
+		this.WorkspaceStoreData.workspaces = this.WorkspaceStoreData.workspaces.map((ws) => {
+			if (ws.id === workspaceWithTab!.id) {
+				const newTabHistory = ws.tabHistory.filter((id) => id !== tabId)
+				// Если это был активный таб, меняем на newActiveTabId, иначе оставляем прежний
+				const updatedActiveTabId = wasActiveTab ? newActiveTabId : ws.activeWsTabId
+				return {
+					...ws,
+					tabs: ws.tabs.filter((tab) => tab.id !== tabId),
+					activeWsTabId: updatedActiveTabId,
+					tabHistory: newTabHistory,
+					previousActiveTabId: ""
 				}
-				return ws
-			})
+			}
+			return ws
+		})
 
 		// Удаляем пустые workspace'ы (это может поменять activeWorkspaceId)
 		this.deleteEmptyWorkspace()
 
 		// После удаления пустых workspace'ов, проверяем, что activeWorkspaceId валиден
 		if (this.WorkspaceStoreData.workspaces.length > 0) {
-			const activeWorkspaceExists =
-				this.WorkspaceStoreData.workspaces.some(
-					(ws) => ws.id === this.WorkspaceStoreData.activeWorkspaceId
-				)
+			const activeWorkspaceExists = this.WorkspaceStoreData.workspaces.some(
+				(ws) => ws.id === this.WorkspaceStoreData.activeWorkspaceId
+			)
 			if (!activeWorkspaceExists) {
-				this.WorkspaceStoreData.activeWorkspaceId =
-					this.WorkspaceStoreData.workspaces[0].id
+				this.WorkspaceStoreData.activeWorkspaceId = this.WorkspaceStoreData.workspaces[0].id
 				// Если в новом активном workspace'е есть табы, сделаем первый активным
 				const newActiveWorkspace = this.WorkspaceStoreData.workspaces[0]
 				if (newActiveWorkspace.tabs.length > 0) {
@@ -245,24 +212,16 @@ export class WorkspaceStore {
 				}
 			} else if (newActiveTabId && wasActiveTab) {
 				// Если нужно переключить активный таб, убедитесь что workspace содержит этот таб
-				const workspaceWithNewTab =
-					this.WorkspaceStoreData.workspaces.find((ws) =>
-						ws.tabs.some((tab) => tab.id === newActiveTabId)
-					)
+				const workspaceWithNewTab = this.WorkspaceStoreData.workspaces.find((ws) =>
+					ws.tabs.some((tab) => tab.id === newActiveTabId)
+				)
 				if (workspaceWithNewTab) {
 					// Если таб находится в другом workspace, переключаемся на него
-					if (
-						workspaceWithNewTab.id !==
-						this.WorkspaceStoreData.activeWorkspaceId
-					) {
-						this.WorkspaceStoreData.activeWorkspaceId =
-							workspaceWithNewTab.id
+					if (workspaceWithNewTab.id !== this.WorkspaceStoreData.activeWorkspaceId) {
+						this.WorkspaceStoreData.activeWorkspaceId = workspaceWithNewTab.id
 					}
 					// Устанавливаем этот таб активным
-					this.setActiveFileTabIdInWorkspace(
-						workspaceWithNewTab.id,
-						newActiveTabId
-					)
+					this.setActiveFileTabIdInWorkspace(workspaceWithNewTab.id, newActiveTabId)
 				}
 			}
 		} else {
@@ -278,7 +237,7 @@ export class WorkspaceStore {
 	}
 
 	public saveFileTab = (tab: FileTabDataType | undefined) => {
-		console.log("saving", tab?.changed, tab?.content);
+		console.log("saving", tab?.changed, tab?.content)
 		if (tab) {
 			this.FsStore.writeFile(tab.filePath, tab.content)
 				.then(() => {
@@ -295,52 +254,35 @@ export class WorkspaceStore {
 		newContent: string,
 		changed: boolean
 	) {
-		this.WorkspaceStoreData.workspaces =
-			this.WorkspaceStoreData.workspaces.map((ws) => ({
-				...ws,
-				tabs: ws.tabs.map((tab) => {
-					if (tab.filePath === filePath) {
-						return { ...tab, content: newContent, changed: changed }
-					}
-					return tab
-				})
-			}))
+		this.WorkspaceStoreData.workspaces = this.WorkspaceStoreData.workspaces.map((ws) => ({
+			...ws,
+			tabs: ws.tabs.map((tab) => {
+				if (tab.filePath === filePath) {
+					return { ...tab, content: newContent, changed: changed }
+				}
+				return tab
+			})
+		}))
 	}
 
 	public setFileChanged(newContent: string, workspaceId: string) {
-		const workspace = this.WorkspaceStoreData.workspaces.find(
-			(ws) => ws.id === workspaceId
-		)
+		const workspace = this.WorkspaceStoreData.workspaces.find((ws) => ws.id === workspaceId)
 		if (!workspace || !workspace.activeWsTabId) return
 
-		const activeTab = workspace.tabs.find(
-			(tab) => tab.id === workspace.activeWsTabId
-		)
+		const activeTab = workspace.tabs.find((tab) => tab.id === workspace.activeWsTabId)
 		if (activeTab) {
 			activeTab.content = newContent
-			this.updateTabsStatusAcrossWorkspaces(
-				activeTab.filePath,
-				newContent,
-				true
-			)
+			this.updateTabsStatusAcrossWorkspaces(activeTab.filePath, newContent, true)
 		}
 	}
 
 	public setFileUnchanged(workspaceId: string) {
-		const workspace = this.WorkspaceStoreData.workspaces.find(
-			(ws) => ws.id === workspaceId
-		)
+		const workspace = this.WorkspaceStoreData.workspaces.find((ws) => ws.id === workspaceId)
 		if (!workspace || !workspace.activeWsTabId) return
 
-		const activeTab = workspace.tabs.find(
-			(tab) => tab.id === workspace.activeWsTabId
-		)
+		const activeTab = workspace.tabs.find((tab) => tab.id === workspace.activeWsTabId)
 		if (activeTab) {
-			this.updateTabsStatusAcrossWorkspaces(
-				activeTab.filePath,
-				activeTab.content,
-				false
-			)
+			this.updateTabsStatusAcrossWorkspaces(activeTab.filePath, activeTab.content, false)
 		}
 	}
 
@@ -357,11 +299,7 @@ export class WorkspaceStore {
 	}
 
 	public expandTreeAncestors = (ancestorIds: string[]) => {
-		const newSet = new Set([
-			...this.WorkspaceStoreData.expandedTreeIds,
-			...ancestorIds
-		])
+		const newSet = new Set([...this.WorkspaceStoreData.expandedTreeIds, ...ancestorIds])
 		this.WorkspaceStoreData.expandedTreeIds = Array.from(newSet)
 	}
 }
-

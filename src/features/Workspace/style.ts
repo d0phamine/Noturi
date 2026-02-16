@@ -9,4 +9,3 @@ export const workspaceSplitContainerRecipe = cva({
 		overflow: "hidden"
 	}
 })
-

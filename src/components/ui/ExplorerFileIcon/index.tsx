@@ -594,10 +594,7 @@ interface FileIconProps {
 	className?: string
 }
 
-export const ExplorerFileIcon: React.FC<FileIconProps> = ({
-	fileName,
-	className
-}) => {
+export const ExplorerFileIcon: React.FC<FileIconProps> = ({ fileName, className }) => {
 	const getIcon = (): IconComponent => {
 		const lowerFileName = fileName.toLowerCase()
 
@@ -644,4 +641,3 @@ export const FolderExplorerIcon: FC<{ isOpen: boolean }> = ({ isOpen }) =>
 
 export const ChevronExplorerIcon: FC<{ isOpen: boolean }> = ({ isOpen }) =>
 	isOpen ? <ChevronDown /> : <ChevronRight />
-

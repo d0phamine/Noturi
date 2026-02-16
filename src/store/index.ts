@@ -14,4 +14,3 @@ export const rootStoreContext = createContext({
 })
 
 export const useStores = () => useContext(rootStoreContext)
-

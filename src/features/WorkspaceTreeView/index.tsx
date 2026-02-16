@@ -14,11 +14,7 @@ import { FileTabDataType } from "@/store/WorkspaceStore"
 
 import { isFileTreeMetadata } from "@/utils/typeguards"
 
-import {
-	ChevronExplorerIcon,
-	ExplorerFileIcon,
-	ExplorerFolderIcon
-} from "@/components"
+import { ChevronExplorerIcon, ExplorerFileIcon, ExplorerFolderIcon } from "@/components"
 
 import {
 	getLimitedLevel,
@@ -43,9 +39,7 @@ const convertToTreeWithMetadata = (tree: FileTree[]): any[] => {
 			path: node.path,
 			isDirectory: node.isDirectory
 		},
-		children: node.children
-			? convertToTreeWithMetadata(node.children)
-			: undefined
+		children: node.children ? convertToTreeWithMetadata(node.children) : undefined
 	}))
 }
 
@@ -55,9 +49,7 @@ export const WorkspaceTreeView: FC = observer(() => {
 	const { selectedFileTree } = FsStore.FsStoreData
 	const { expandedTreeIds, workspaces } = WorkspaceStore.WorkspaceStoreData
 
-	const convertedChildren = selectedFileTree
-		? convertToTreeWithMetadata(selectedFileTree)
-		: []
+	const convertedChildren = selectedFileTree ? convertToTreeWithMetadata(selectedFileTree) : []
 
 	const rootNode: FileTree = {
 		id: "root",
@@ -98,10 +90,7 @@ export const WorkspaceTreeView: FC = observer(() => {
 				if (!workspaces.length) {
 					const newWorkspaceId = WorkspaceStore.createWorkspace()
 					WorkspaceStore.addTabToWorkspace(modData, newWorkspaceId)
-					WorkspaceStore.setActiveFileTabIdInWorkspace(
-						newWorkspaceId,
-						newTabId
-					)
+					WorkspaceStore.setActiveFileTabIdInWorkspace(newWorkspaceId, newTabId)
 				} else {
 					const activeWorkspace = WorkspaceStore.activeWorkspace
 
@@ -110,10 +99,7 @@ export const WorkspaceTreeView: FC = observer(() => {
 							(tab) => tab.filePath === modData.filePath
 						)
 						if (!haveCopyTabs) {
-							WorkspaceStore.addTabToWorkspace(
-								modData,
-								activeWorkspace.id
-							)
+							WorkspaceStore.addTabToWorkspace(modData, activeWorkspace.id)
 
 							WorkspaceStore.setActiveFileTabIdInWorkspace(
 								activeWorkspace.id,
@@ -121,9 +107,8 @@ export const WorkspaceTreeView: FC = observer(() => {
 							)
 						} else {
 							const catchId =
-								activeWorkspace.tabs.find(
-									(tab) => tab.filePath === metadata.path
-								)?.id || ""
+								activeWorkspace.tabs.find((tab) => tab.filePath === metadata.path)
+									?.id || ""
 							WorkspaceStore.setActiveFileTabIdInWorkspace(
 								activeWorkspace.id,
 								catchId
@@ -146,10 +131,7 @@ export const WorkspaceTreeView: FC = observer(() => {
 			className={workspaceTreeViewRecipe()}
 			onNodeSelect={async (e) => selectHandler(e)}
 			onExpand={(props) => {
-				WorkspaceStore.setExpandedTreeIds(
-					props.element.id as string,
-					props.isExpanded
-				)
+				WorkspaceStore.setExpandedTreeIds(props.element.id as string, props.isExpanded)
 			}}
 			nodeRenderer={({ element, isExpanded, getNodeProps, level }) => (
 				<div
@@ -165,10 +147,7 @@ export const WorkspaceTreeView: FC = observer(() => {
 						<div className={workspaceTreeViewSpacerRecipe()}></div>
 					)}
 					{element.metadata?.isDirectory ? (
-						<ExplorerFolderIcon
-							isOpen={isExpanded}
-							folderName={element.name}
-						/>
+						<ExplorerFolderIcon isOpen={isExpanded} folderName={element.name} />
 					) : (
 						<ExplorerFileIcon fileName={element.name} />
 					)}
@@ -178,4 +157,3 @@ export const WorkspaceTreeView: FC = observer(() => {
 		/>
 	)
 })
-

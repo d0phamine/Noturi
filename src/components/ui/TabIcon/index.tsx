@@ -47,4 +47,3 @@ export const TabIcon: FC<ITabIconProps> = (props) => {
 		</div>
 	)
 }
-

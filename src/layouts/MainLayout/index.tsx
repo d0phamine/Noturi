@@ -15,4 +15,3 @@ export const MainLayout: FC<IMainLayout> = ({ children }) => {
 		</div>
 	)
 }
-

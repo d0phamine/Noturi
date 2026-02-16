@@ -8,19 +8,15 @@ export interface ICommonComponentStore {
 
 export class CommonComponentStore {
 	public CommonComponentStoreData: ICommonComponentStore = {
-		controlPanelActiveEl: null,
+		controlPanelActiveEl: null
 	}
 
 	constructor() {
 		makeAutoObservable(this)
 	}
 
-	public setControlPanelActiveEl = (
-		controlPanelActiveEl: ControlPanelActiveElType
-	) => {
-		this.CommonComponentStoreData.controlPanelActiveEl =
-			controlPanelActiveEl
+	public setControlPanelActiveEl = (controlPanelActiveEl: ControlPanelActiveElType) => {
+		this.CommonComponentStoreData.controlPanelActiveEl = controlPanelActiveEl
 		console.log(controlPanelActiveEl)
 	}
 }
-

@@ -8,17 +8,12 @@ import { observer } from "mobx-react-lite"
 
 import { useStores } from "@/store"
 
-import {
-	mainPageFooterRecipe,
-	mainPageRecipe,
-	mainPageSplitterRecipe
-} from "./style"
+import { mainPageFooterRecipe, mainPageRecipe, mainPageSplitterRecipe } from "./style"
 
 export const MainPage: FC = observer(() => {
 	const { CommonComponentStore } = useStores()
 
-	const { controlPanelActiveEl } =
-		CommonComponentStore.CommonComponentStoreData
+	const { controlPanelActiveEl } = CommonComponentStore.CommonComponentStoreData
 
 	const splitterRecipe = useSlotRecipe({
 		recipe: mainPageSplitterRecipe
@@ -38,10 +33,7 @@ export const MainPage: FC = observer(() => {
 						onResize={(details) => setSplitterSizes(details.size)}
 						css={splitterStyle.root}
 					>
-						<Splitter.Panel
-							id="leftExplorer"
-							css={splitterStyle.panel}
-						>
+						<Splitter.Panel id="leftExplorer" css={splitterStyle.panel}>
 							{controlPanelActiveEl === "explorer" ? (
 								<Explorer />
 							) : controlPanelActiveEl === "fileSearch" ? (
@@ -56,10 +48,7 @@ export const MainPage: FC = observer(() => {
 								css={splitterStyle.resizeTriggerSeparator}
 							/>
 						</Splitter.ResizeTrigger>
-						<Splitter.Panel
-							id="rightWindow"
-							css={splitterStyle.panel}
-						>
+						<Splitter.Panel id="rightWindow" css={splitterStyle.panel}>
 							<WorkSpace />
 						</Splitter.Panel>
 					</Splitter.Root>
@@ -69,4 +58,3 @@ export const MainPage: FC = observer(() => {
 		</MainLayout>
 	)
 })
-

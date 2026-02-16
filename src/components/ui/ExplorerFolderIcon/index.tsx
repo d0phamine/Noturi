@@ -7,9 +7,9 @@ import {
 	FolderAuth,
 	FolderAws,
 	FolderAzure,
+	FolderBlue,
 	FolderBlueCode,
 	FolderBruno,
-	FolderBlue,
 	FolderBuild,
 	FolderClaude,
 	FolderConfig,
@@ -290,4 +290,3 @@ export const ExplorerFolderIcon: React.FC<FolderIconProps> = ({
 
 	return <IconComponent className={className} />
 }
-

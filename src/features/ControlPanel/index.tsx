@@ -8,11 +8,7 @@ import { observer } from "mobx-react-lite"
 import { useStores } from "@/store"
 import { ControlPanelActiveElType } from "@/store/CommonComponentStore"
 
-import {
-	controlPanelRecipe,
-	controlPanelSettingsRecipe,
-	controlPanelTabsRecipe
-} from "./style"
+import { controlPanelRecipe, controlPanelSettingsRecipe, controlPanelTabsRecipe } from "./style"
 
 export const ControlPanel: FC = observer(() => {
 	const { CommonComponentStore } = useStores()
@@ -36,10 +32,7 @@ export const ControlPanel: FC = observer(() => {
 				deselectable={true}
 			>
 				<Tabs.List css={tabsStyles.list}>
-					<Tabs.Trigger
-						value="explorer"
-						css={tabsStyles.trigger}
-					>
+					<Tabs.Trigger value="explorer" css={tabsStyles.trigger}>
 						<Files />
 					</Tabs.Trigger>
 					<Tabs.Trigger value="fileSearch" css={tabsStyles.trigger}>
@@ -59,4 +52,3 @@ export const ControlPanel: FC = observer(() => {
 		</div>
 	)
 })
-

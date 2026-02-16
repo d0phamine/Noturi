@@ -13,7 +13,7 @@ export const workspaceTreeViewElemRecipe = cva({
 		flexDirection: "row",
 		alignItems: "center",
 		gap: "{spacing.px}",
-		cursor:"pointer",
+		cursor: "pointer",
 		_hover: {
 			bg: "bg.secondary"
 		},
@@ -62,4 +62,3 @@ type TreeLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 export const getLimitedLevel = (level: number): TreeLevel => {
 	return Math.min(Math.max(0, level), 10) as TreeLevel
 }
-

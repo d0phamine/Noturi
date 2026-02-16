@@ -1,14 +1,7 @@
 import { Button, CloseButton, Dialog, Portal } from "@chakra-ui/react"
 import { useSlotRecipe } from "@chakra-ui/react"
 
-import {
-	Children,
-	FC,
-	ReactElement,
-	ReactNode,
-	isValidElement,
-	useState
-} from "react"
+import { Children, FC, ReactElement, ReactNode, isValidElement, useState } from "react"
 
 import { simpleDialogRecipe } from "./style"
 
@@ -42,15 +35,7 @@ SimpleDialogContent.displayName = "SimpleDialogContent"
 
 const SimpleDialogRoot: FC<ISimpleDialogProps> = (props) => {
 	const [open, setOpen] = useState(false)
-	const {
-		onApprove,
-		onCancel,
-		title,
-		approveText,
-		cancelText,
-		children,
-		titleIcon
-	} = props
+	const { onApprove, onCancel, title, approveText, cancelText, children, titleIcon } = props
 
 	const childrenArray = Children.toArray(children) as ReactElement[]
 
@@ -68,12 +53,7 @@ const SimpleDialogRoot: FC<ISimpleDialogProps> = (props) => {
 	const dialogStyles = dialogRecipe()
 
 	return (
-		<Dialog.Root
-			lazyMount
-			open={open}
-			onOpenChange={(e) => setOpen(e.open)}
-			closeOnEscape
-		>
+		<Dialog.Root lazyMount open={open} onOpenChange={(e) => setOpen(e.open)} closeOnEscape>
 			<Dialog.Trigger asChild>{triggerContent}</Dialog.Trigger>
 			<Portal>
 				<Dialog.Backdrop />
@@ -83,9 +63,7 @@ const SimpleDialogRoot: FC<ISimpleDialogProps> = (props) => {
 							{titleIcon}
 							<Dialog.Title>{title}</Dialog.Title>
 						</Dialog.Header>
-						<Dialog.Body css={dialogStyles.body}>
-							{dialogContent}
-						</Dialog.Body>
+						<Dialog.Body css={dialogStyles.body}>{dialogContent}</Dialog.Body>
 						<Dialog.Footer css={dialogStyles.footer}>
 							<Button onClick={onCancel} size="2xs">
 								{cancelText}
@@ -94,10 +72,7 @@ const SimpleDialogRoot: FC<ISimpleDialogProps> = (props) => {
 								{approveText}
 							</Button>
 						</Dialog.Footer>
-						<Dialog.CloseTrigger
-							asChild
-							css={dialogStyles.closeTrigger}
-						>
+						<Dialog.CloseTrigger asChild css={dialogStyles.closeTrigger}>
 							<CloseButton size="2xs" />
 						</Dialog.CloseTrigger>
 					</Dialog.Content>
@@ -112,11 +87,7 @@ type SimpleDialogComponent = FC<ISimpleDialogProps> & {
 	Content: FC<ISimpleDialogContentProps>
 }
 
-export const SimpleDialog: SimpleDialogComponent = Object.assign(
-	SimpleDialogRoot,
-	{
-		Trigger: SimpleDialogTrigger,
-		Content: SimpleDialogContent
-	}
-)
-
+export const SimpleDialog: SimpleDialogComponent = Object.assign(SimpleDialogRoot, {
+	Trigger: SimpleDialogTrigger,
+	Content: SimpleDialogContent
+})

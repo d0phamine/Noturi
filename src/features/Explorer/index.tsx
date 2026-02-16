@@ -11,9 +11,9 @@ import { AccordionExplorerItem } from "@/components"
 
 import {
 	explorerAccordionRootRecipe,
+	explorerAccordionWorkspaceButtonBlockRecipe,
 	explorerContentRecipe,
 	explorerHeaderRecipe,
-	explorerAccordionWorkspaceButtonBlockRecipe,
 	explorerRecipe
 } from "./style"
 
@@ -28,16 +28,10 @@ export const Explorer: FC = observer(() => {
 
 	return (
 		<div data-component="explorer" className={explorerRecipe()}>
-			<div
-				data-component="explorer-header"
-				className={explorerHeaderRecipe()}
-			>
+			<div data-component="explorer-header" className={explorerHeaderRecipe()}>
 				<p>explorer</p>
 			</div>
-			<div
-				data-component="explorer-content"
-				className={explorerContentRecipe()}
-			>
+			<div data-component="explorer-content" className={explorerContentRecipe()}>
 				<Accordion.Root
 					collapsible
 					size="sm"
@@ -49,17 +43,12 @@ export const Explorer: FC = observer(() => {
 					<AccordionExplorerItem
 						item={{ value: "open editors", title: "open editors" }}
 					></AccordionExplorerItem>
-					<AccordionExplorerItem
-						item={{ value: "workspace", title: "workspace" }}
-					>
+					<AccordionExplorerItem item={{ value: "workspace", title: "workspace" }}>
 						{selectedFileTree ? (
 							<WorkspaceTreeView />
 						) : (
 							<div className={explorerAccordionWorkspaceButtonBlockRecipe()}>
-								<Button
-									size={"xs"}
-									onClick={() => FsStore.setSelectedFolder()}
-								>
+								<Button size={"xs"} onClick={() => FsStore.setSelectedFolder()}>
 									Select folder
 								</Button>
 							</div>
@@ -73,4 +62,3 @@ export const Explorer: FC = observer(() => {
 		</div>
 	)
 })
-

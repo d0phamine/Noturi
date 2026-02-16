@@ -14,7 +14,6 @@ body {
 	margin: 0;
 	font-family: "JetBrains Mono Variable", monospace;
 	overflow: hidden;
-	
 
 	::-webkit-scrollbar {
 		display: none;
@@ -25,4 +24,3 @@ body {
 		overflow: hidden;
 	}
 }
-

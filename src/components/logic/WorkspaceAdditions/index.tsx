@@ -21,10 +21,7 @@ export const WorkspaceAdditions: FC = observer(() => {
 	const activeTab = wsTabs.find((tab) => tab.id === activeWsTabId)
 
 	return (
-		<div
-			data-component="workspace-additions"
-			className={workspaceAdditionsRecipe()}
-		>
+		<div data-component="workspace-additions" className={workspaceAdditionsRecipe()}>
 			{activeTab && isMarkdownFile(activeTab.fileName) ? (
 				<IconButton size={"2xs"} variant="ghost">
 					<ScanEye></ScanEye>
@@ -42,4 +39,3 @@ export const WorkspaceAdditions: FC = observer(() => {
 		</div>
 	)
 })
-
