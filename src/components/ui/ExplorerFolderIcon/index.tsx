@@ -66,7 +66,7 @@ import {
 
 import React from "react"
 
-type IconComponent = React.ComponentType<any>
+type IconComponent = React.ComponentType<{ className?: string }>
 
 interface FolderIconMapping {
 	folderName?: Record<string, IconComponent>

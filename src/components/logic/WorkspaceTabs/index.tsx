@@ -17,7 +17,7 @@ interface WorkspaceTabsProps {
 }
 
 export const WorkspaceTabs: FC<WorkspaceTabsProps> = observer(({ workspaceId }) => {
-	const { WorkspaceStore, FsStore } = useStores()
+	const { WorkspaceStore } = useStores()
 	const tabsRecipe = useSlotRecipe({ recipe: workspaceTabsRecipe })
 	const tabsStyles = tabsRecipe()
 	const activeTabRef = useRef<HTMLButtonElement>(null)
@@ -44,7 +44,9 @@ export const WorkspaceTabs: FC<WorkspaceTabsProps> = observer(({ workspaceId }) 
 
 	const tabIconHandler = (e: React.MouseEvent<Element, MouseEvent>, tab: FileTabDataType) => {
 		e.stopPropagation()
-		!tab.changed ? WorkspaceStore.deleteFileTab(tab.id, workspaceId) : null
+		if (!tab.changed) {
+			WorkspaceStore.deleteFileTab(tab.id, workspaceId)
+		}
 	}
 
 	return (
@@ -90,8 +92,8 @@ export const WorkspaceTabs: FC<WorkspaceTabsProps> = observer(({ workspaceId }) 
 								{hoveredTabId === tab.id || activeWsTabId === tab.id ? (
 									<SimpleDialog
 										onApprove={() => {
-											;(WorkspaceStore.saveFileTab(tab),
-												WorkspaceStore.deleteFileTab(tab.id, workspaceId))
+											WorkspaceStore.saveFileTab(tab)
+											WorkspaceStore.deleteFileTab(tab.id, workspaceId)
 										}}
 										onCancel={() =>
 											WorkspaceStore.deleteFileTab(tab.id, workspaceId)

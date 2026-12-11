@@ -71,7 +71,7 @@ export const MonacoEditor: FC<{ workspaceId: string }> = observer(({ workspaceId
 				actionAddedRef.current = false
 			}
 		}
-	}, [editorRef.current, activeFile])
+	}, [activeFile, WorkspaceStore])
 
 	// Обновляем содержимое editor при смене активного файла
 	useEffect(() => {
@@ -90,7 +90,7 @@ export const MonacoEditor: FC<{ workspaceId: string }> = observer(({ workspaceId
 			model.setValue(activeFile.content)
 			previousFilePathRef.current = activeFile.filePath
 		}
-	}, [activeFile?.filePath, activeFile?.id]) // Зависим от пути и ID
+	}, [activeFile]) // Зависим от активного файла: смена пути триггерит setValue
 
 	// Обновляем только если содержимое активного файла изменилось (из других источников)
 	useEffect(() => {
@@ -110,7 +110,7 @@ export const MonacoEditor: FC<{ workspaceId: string }> = observer(({ workspaceId
 		if (currentContent !== activeFile.content) {
 			model.setValue(activeFile.content)
 		}
-	}, [activeFile?.content])
+	}, [activeFile])
 
 	// Если нет активного файла, показываем пустой контейнер
 	if (!activeFile) {

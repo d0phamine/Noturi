@@ -1,7 +1,5 @@
 import { defineSlotRecipe } from "@chakra-ui/react"
 
-import { cva } from "@/styles/panda/css"
-
 export const simpleDialogRecipe = defineSlotRecipe({
 	slots: ["content", "header", "body", "footer", "actionTrigger", "footer", "closeTrigger"],
 

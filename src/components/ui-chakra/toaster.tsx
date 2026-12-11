@@ -1,18 +1,8 @@
 "use client"
 
-import {
-	Toaster as ChakraToaster,
-	Portal,
-	Spinner,
-	Stack,
-	Toast,
-	createToaster
-} from "@chakra-ui/react"
+import { Toaster as ChakraToaster, Portal, Spinner, Stack, Toast } from "@chakra-ui/react"
 
-export const toaster = createToaster({
-	placement: "bottom-end",
-	pauseOnPageIdle: true
-})
+import { toaster } from "./create-toaster"
 
 export const Toaster = () => {
 	return (

@@ -4,6 +4,7 @@ export * from "./logic/WorkspaceAdditions"
 export * from "./logic/WorkspaceContent"
 
 export * from "./ui/ExplorerFileIcon"
+export { fileIconMapping } from "./ui/ExplorerFileIcon/mapping"
 export * from "./ui/ExplorerFolderIcon"
 export * from "./ui/TabIcon"
 export * from "./ui/SimpleDialog"

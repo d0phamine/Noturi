@@ -29,9 +29,17 @@ interface FileMetadata {
 	[key: string]: string | boolean
 }
 
+/** Узел вложенного дерева с метаданными (вход для flattenTree) */
+interface MetadataNode {
+	id: string
+	name: string
+	metadata: FileMetadata
+	children?: MetadataNode[]
+}
+
 type FileTreeNode = INode<FileMetadata>
 
-const convertToTreeWithMetadata = (tree: FileTree[]): any[] => {
+const convertToTreeWithMetadata = (tree: FileTree[]): MetadataNode[] => {
 	return tree.map((node) => ({
 		id: node.id,
 		name: node.name,
@@ -51,15 +59,17 @@ export const WorkspaceTreeView: FC = observer(() => {
 
 	const convertedChildren = selectedFileTree ? convertToTreeWithMetadata(selectedFileTree) : []
 
-	const rootNode: FileTree = {
+	const rootNode: MetadataNode = {
 		id: "root",
 		name: "Root",
-		path: "/",
-		isDirectory: true,
+		metadata: {
+			path: "/",
+			isDirectory: true
+		},
 		children: convertedChildren
 	}
 
-	const treeViewData = flattenTree<FileMetadata>(rootNode) as FileTreeNode[]
+	const treeViewData: FileTreeNode[] = flattenTree(rootNode)
 
 	const catchSelectedId = () => {
 		const activeWsTab = WorkspaceStore.activeWorkspace?.tabs.find(

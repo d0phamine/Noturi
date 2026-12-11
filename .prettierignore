@@ -1,0 +1,13 @@
+# Артефакты сборки и генерируемый код — prettier не должен их трогать
+node_modules
+dist
+dist-ssr
+coverage
+package-lock.json
+
+# Кодогенерация Panda CSS
+src/styles/panda
+
+# Tauri / Cargo
+src-tauri/target
+src-tauri/gen

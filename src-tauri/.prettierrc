@@ -6,6 +6,7 @@
 	"endOfLine": "crlf",
 	"trailingComma": "none",
 	"semi": false,
+	"plugins": ["@trivago/prettier-plugin-sort-imports"],
 	"importOrder": [
 		"^react(.*)$",
 		"^@gravity-ui/(.*)$",
