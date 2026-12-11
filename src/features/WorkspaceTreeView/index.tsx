@@ -87,14 +87,15 @@ export const WorkspaceTreeView: FC = observer(() => {
 		if (isFileTreeMetadata(metadata)) {
 			const content = await FsStore.readFile(metadata)
 
-			if (!metadata.isDirectory) {
+			// undefined = ошибка чтения (залогирована в FsStore) — таб не создаём
+			if (!metadata.isDirectory && content !== undefined) {
 				const newTabId = uuidv4()
 				const modData: FileTabDataType = {
 					id: newTabId,
 					filePath: metadata.path,
 					fileName: name,
-					originalContent: content || "",
-					content: content || "",
+					originalContent: content,
+					content: content,
 					changed: false
 				}
 				if (!workspaces.length) {

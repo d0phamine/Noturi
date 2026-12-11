@@ -1,6 +1,6 @@
 import { sortFileTreeByAlphabet } from "@/utils"
 import { open } from "@tauri-apps/plugin-dialog"
-import { open as openFs, readDir, writeTextFile } from "@tauri-apps/plugin-fs"
+import { readDir, readTextFile, writeTextFile } from "@tauri-apps/plugin-fs"
 
 import { makeAutoObservable, runInAction } from "mobx"
 import { v4 as uuidv4 } from "uuid"
@@ -97,22 +97,20 @@ export class FsStore {
 	}
 
 	/**
-	 * Function for reading file
+	 * Function for reading file as text
 	 * @param {FileTreeMetadata} fileMetadata - file metadata
+	 * @returns {Promise<string | undefined>} file content, undefined on error or for directories
 	 * @public
 	 */
 
-	public readFile = async (fileMetadata: FileTreeMetadata) => {
-		if (!fileMetadata.isDirectory) {
-			const file = await openFs(fileMetadata.path, {
-				append: true,
-				write: true
-			})
-			const stat = await file.stat()
-			const buf = new Uint8Array(stat.size)
-			await file.read(buf)
-			const textContents = new TextDecoder().decode(buf)
-			return textContents
+	public readFile = async (fileMetadata: FileTreeMetadata): Promise<string | undefined> => {
+		if (fileMetadata.isDirectory) return undefined
+
+		try {
+			return await readTextFile(fileMetadata.path)
+		} catch (error) {
+			console.error("File read error", fileMetadata.path, error)
+			return undefined
 		}
 	}
 

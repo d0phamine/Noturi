@@ -237,11 +237,12 @@ export class WorkspaceStore {
 	}
 
 	public saveFileTab = (tab: FileTabDataType | undefined) => {
-		console.log("saving", tab?.changed, tab?.content)
 		if (tab) {
 			this.FsStore.writeFile(tab.filePath, tab.content)
 				.then(() => {
-					this.setFileUnchanged(this.activeWorkspace?.id || "")
+					// Снимаем «изменён» у всех табов сохранённого файла — не у активного
+					// таба активного воркспейса (иначе соседний изменённый файл теряет флаг)
+					this.updateTabsStatusAcrossWorkspaces(tab.filePath, tab.content, false)
 				})
 				.catch((error) => {
 					console.error("File save error", error)
@@ -273,16 +274,6 @@ export class WorkspaceStore {
 		if (activeTab) {
 			activeTab.content = newContent
 			this.updateTabsStatusAcrossWorkspaces(activeTab.filePath, newContent, true)
-		}
-	}
-
-	public setFileUnchanged(workspaceId: string) {
-		const workspace = this.WorkspaceStoreData.workspaces.find((ws) => ws.id === workspaceId)
-		if (!workspace || !workspace.activeWsTabId) return
-
-		const activeTab = workspace.tabs.find((tab) => tab.id === workspace.activeWsTabId)
-		if (activeTab) {
-			this.updateTabsStatusAcrossWorkspaces(activeTab.filePath, activeTab.content, false)
 		}
 	}
 
