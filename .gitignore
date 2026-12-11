@@ -31,3 +31,8 @@ src/styles/panda/
 
 ## OpenCode
 opencode.json
+
+## Playwright e2e
+tests/e2e/.e2e-state.json
+test-results/
+playwright-report/
